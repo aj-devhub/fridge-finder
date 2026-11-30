@@ -19,6 +19,7 @@ body {
     line-height: 1.6;
 }
 
+/* --- FIXED HEADER AND NAV --- */
 header {
     background-color: var(--card-bg);
     padding: 1rem 2rem;
@@ -26,24 +27,46 @@ header {
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    flex-wrap: wrap; /* Helps it wrap on small screens */
 }
 
 header h1 {
     font-family: 'Poppins', sans-serif;
     color: var(--primary);
+    margin: 0;
+}
+
+nav {
+    display: flex; /* THIS PUTS LINKS IN A ROW */
+    gap: 1.5rem; /* Adds space between links */
+    align-items: center;
 }
 
 nav a {
     text-decoration: none;
     color: var(--text-main);
     font-weight: 500;
-    margin-left: 1.5rem;
     transition: color 0.3s ease;
 }
 
 nav a:hover {
     color: var(--primary);
 }
+
+/* Mobile Header Fix */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    nav {
+        justify-content: center;
+        width: 100%;
+    }
+}
+/* --------------------------- */
 
 main {
     max-width: 1000px;
@@ -190,6 +213,12 @@ button:disabled {
     background-color: #a32020;
 }
 
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
 .card-link:hover h3 {
     color: var(--primary);
 }
@@ -273,9 +302,6 @@ button:disabled {
     margin-bottom: 1rem;
     font-size: 1.1rem;
 }
-
-
-
 
 .pantry-section {
     background-color: var(--card-bg);
